@@ -3,7 +3,7 @@ numpy
 pandas
 scikit-learn
 joblib
-rdkit
+rdkit-pypi
 torch
 transformers
 openpyxl
