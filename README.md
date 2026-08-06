@@ -52,3 +52,4 @@ The app provides a downloadable CSV template from the batch prediction tab.
 - Keep `models/app_models.joblib` available in the repository or deployment artifact.
 - Keep `models/chemberta/` if you want fully local ChemBERTa loading. If the directory is absent, Transformers will try to download `DeepChem/ChemBERTa-77M-MTR` during first use.
 - Streamlit caches the predictor object, so the trained artifact and ChemBERTa model are initialized once per app session lifecycle instead of on every prediction click.
+- This tool is developed for academic research purposes only. Predictions should not be considered as clinical or regulatory assessments.
