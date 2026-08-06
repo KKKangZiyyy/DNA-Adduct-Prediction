@@ -1,0 +1,80 @@
+{
+  "created_at": "2026-08-03T22:55:41",
+  "random_seed": 42,
+  "chemberta_model_name": "DeepChem/ChemBERTa-77M-MTR",
+  "feature_columns": {
+    "basic": [
+      "Hydrogen Bond Donor Count",
+      "Hydrogen Bond Acceptor Count",
+      "Rotatable Bond Count",
+      "Exact Mass",
+      "Topological Polar Surface Area",
+      "Heavy Atom Count",
+      "Complexity"
+    ],
+    "quantum": [
+      "Total_Energy_Ha",
+      "HOMO_eV",
+      "LUMO_eV",
+      "Gap_eV",
+      "Dipole_D",
+      "Polarizability_iso_au",
+      "CHELPG_mean_abs",
+      "CHELPG_max_abs",
+      "Mulliken_mean_abs",
+      "Mulliken_max_abs",
+      "Loewdin_mean_abs",
+      "Loewdin_max_abs",
+      "Calculation_Time_sec"
+    ],
+    "x20_order": [
+      "Total_Energy_Ha",
+      "HOMO_eV",
+      "LUMO_eV",
+      "Gap_eV",
+      "Dipole_D",
+      "Polarizability_iso_au",
+      "CHELPG_mean_abs",
+      "CHELPG_max_abs",
+      "Mulliken_mean_abs",
+      "Mulliken_max_abs",
+      "Loewdin_mean_abs",
+      "Loewdin_max_abs",
+      "Calculation_Time_sec",
+      "Hydrogen Bond Donor Count",
+      "Hydrogen Bond Acceptor Count",
+      "Rotatable Bond Count",
+      "Exact Mass",
+      "Topological Polar Surface Area",
+      "Heavy Atom Count",
+      "Complexity"
+    ],
+    "smiles": "SMILES"
+  },
+  "training_rows": {
+    "positive": 102,
+    "negative": 46
+  },
+  "ensemble": {
+    "sources": [
+      "Basic (7-dim)",
+      "Quantum (13-dim)",
+      "ChemBERTa (internal PCA)",
+      "Morgan Fingerprint"
+    ],
+    "raw_f1_weights": {
+      "Basic (7-dim)": 0.7675675675675676,
+      "Quantum (13-dim)": 0.6020408163265306,
+      "ChemBERTa (internal PCA)": 0.875,
+      "Morgan Fingerprint": 0.92
+    },
+    "normalized_f1_weights": {
+      "Basic (7-dim)": 0.2425474101231648,
+      "Quantum (13-dim)": 0.1902418066609905,
+      "ChemBERTa (internal PCA)": 0.27649550713864296,
+      "Morgan Fingerprint": 0.29071527607720177
+    },
+    "vote_rule": "weighted sum of sklearn predictions; >= 0 means positive/adduct"
+  },
+  "saved_model_path": "D:\\Users\\Lenovo\\Desktop\\DNA\\Final\\dnaaduct_pipeline\\models\\app_models.joblib"
+}

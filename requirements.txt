@@ -1,0 +1,9 @@
+streamlit
+numpy
+pandas
+scikit-learn
+joblib
+rdkit
+torch
+transformers
+openpyxl
