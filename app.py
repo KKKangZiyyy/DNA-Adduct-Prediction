@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from rdkit.Chem import Draw
+# from rdkit.Chem import Draw
+from rdkit import Chem
 
 from utils.prediction import (
     load_metadata,
@@ -296,11 +297,28 @@ with tab_single:
 
     with right:
         st.subheader("结构预览")
+        # mol = predictor.mol_from_smiles(smiles.strip()) if smiles.strip() else None
+        # if mol is not None:
+        #     st.image(Draw.MolToImage(mol, size=(420, 300)), use_container_width=True)
+        # else:
+        #     st.info("输入有效 SMILES 后会显示二维结构。")
         mol = predictor.mol_from_smiles(smiles.strip()) if smiles.strip() else None
         if mol is not None:
-            st.image(Draw.MolToImage(mol, size=(420, 300)), use_container_width=True)
-        else:
-            st.info("输入有效 SMILES 后会显示二维结构。")
+            try:
+                from rdkit.Chem import Draw
+                
+                img = Draw.MolToImage(
+                    mol,
+                    size=(420, 300)
+                )
+        
+                st.image(
+                    img,
+                    use_container_width=True
+                )
+        
+            except Exception as e:
+                st.warning(f"分子结构绘制失败: {e}")
 
         st.subheader("模型组成")
         c1, c2, c3 = st.columns(3)
